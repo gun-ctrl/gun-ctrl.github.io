@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>协程+Flow 使用场景 | 搬码人’s Blog</title><meta name="author" content="搬码人"><meta name="copyright" content="搬码人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content=" 在 Android 开发中，Kotlin 协程（Coroutines）结合 Flow 已经成为处理异步数据流的标准方案。Flow 类似于 RxJava 的 Observable，但与协程深度集成，语法更简洁，且支持结构化并发。  以下是 Android 开发中协程 + Flow 的几种最常用..."><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "协程+Flow 使用场景",
+  "url": "https://gun-ctrl.github.io/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/",
+  "image": "https://gun-ctrl.github.io/img/kasa.png",
+  "datePublished": "2026-09-28T10:16:00.000Z",
+  "dateModified": "2026-12-29T03:49:48.836Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "搬码人",
+      "url": "https://gun-ctrl.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://gun-ctrl.github.io/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":20,"languages":{"author":"作者: 搬码人","link":"链接: ","source":"来源: 搬码人’s Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '协程+Flow 使用场景',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.2.0"><link rel="alternate" href="/atom.xml" title="搬码人’s Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/kasa.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">搬码人’s Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">协程+Flow 使用场景</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">协程+Flow 使用场景</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-09-28T10:16:00.000Z" title="发表于 2026-09-28 18:16:00">2026-09-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-29T03:49:48.836Z" title="更新于 2026-12-29 11:49:48">2026-12-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Android%E9%9A%8F%E7%AC%94/">Android随笔</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">5.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>19分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2026-12-29 11:49:48&quot;}" hidden></div><blockquote>
+<p>在 Android 开发中，Kotlin 协程（Coroutines）结合 Flow 已经成为处理异步数据流的标准方案。Flow 类似于 RxJava 的 Observable，但与协程深度集成，语法更简洁，且支持结构化并发。</p>
+</blockquote>
+<p>以下是 Android 开发中协程 + Flow 的几种最常用场景及代码示例：</p>
+<h3 id="场景一：分层架构中的-UI-状态管理（StateFlow）"><a href="#场景一：分层架构中的-UI-状态管理（StateFlow）" class="headerlink" title="场景一：分层架构中的 UI 状态管理（StateFlow）"></a><strong>场景一：分层架构中的 UI 状态管理（StateFlow）</strong></h3><p><strong>场景描述</strong>：在 MVVM 架构中，ViewModel 需要向 UI 层（Activity&#x2F;Fragment&#x2F;Compose）持续暴露 UI 状态（如加载中、成功、失败）。<code>StateFlow</code> 具有初始值且只保留最新值，非常适合这种单向数据流。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 定义 UI 状态</span></span><br><span class="line"><span class="keyword">sealed</span> <span class="class"><span class="keyword">class</span> <span class="title">UiState</span> </span>&#123;</span><br><span class="line">    <span class="keyword">object</span> Loading : UiState()</span><br><span class="line">    <span class="keyword">data</span> <span class="class"><span class="keyword">class</span> <span class="title">Success</span></span>(<span class="keyword">val</span> <span class="keyword">data</span>: String) : UiState()</span><br><span class="line">    <span class="keyword">data</span> <span class="class"><span class="keyword">class</span> <span class="title">Error</span></span>(<span class="keyword">val</span> message: String) : UiState()</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MyViewModel</span> : <span class="type">ViewModel</span></span>() &#123;</span><br><span class="line">    <span class="comment">// 私有可变 StateFlow，初始值为 Loading</span></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> _uiState = MutableStateFlow&lt;UiState&gt;(UiState.Loading)</span><br><span class="line">    <span class="comment">// 对外暴露只读 StateFlow</span></span><br><span class="line">    <span class="keyword">val</span> uiState: StateFlow&lt;UiState&gt; = _uiState.asStateFlow()</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">loadData</span><span class="params">()</span></span> &#123;</span><br><span class="line">        viewModelScope.launch &#123;</span><br><span class="line">            <span class="keyword">try</span> &#123;</span><br><span class="line">                _uiState.value = UiState.Loading</span><br><span class="line">                <span class="keyword">val</span> result = repository.fetchData() <span class="comment">// 模拟网络请求</span></span><br><span class="line">                _uiState.value = UiState.Success(result)</span><br><span class="line">            &#125; <span class="keyword">catch</span> (e: Exception) &#123;</span><br><span class="line">                _uiState.value = UiState.Error(e.message ?: <span class="string">&quot;未知错误&quot;</span>)</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// UI 层收集（以 Activity 为例）</span></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MainActivity</span> : <span class="type">AppCompatActivity</span></span>() &#123;</span><br><span class="line">    <span class="keyword">override</span> <span class="function"><span class="keyword">fun</span> <span class="title">onCreate</span><span class="params">(savedInstanceState: <span class="type">Bundle</span>?)</span></span> &#123;</span><br><span class="line">        <span class="keyword">super</span>.onCreate(savedInstanceState)</span><br><span class="line">        lifecycleScope.launch &#123;</span><br><span class="line">            <span class="comment">// repeatOnLifecycle 确保在生命周期安全时收集，避免内存泄漏，因为Flow不像LiveData内置LifeCycle能感知Activity/Fragment生命周期</span></span><br><span class="line">            <span class="comment">//关于repeatOnLifecycle()和flowWithLifecycle()见最后</span></span><br><span class="line">            repeatOnLifecycle(Lifecycle.State.STARTED) &#123;</span><br><span class="line">                viewModel.uiState.collect &#123; state -&gt;</span><br><span class="line">                    <span class="keyword">when</span> (state) &#123;</span><br><span class="line">                        <span class="keyword">is</span> UiState.Loading -&gt; showLoading()</span><br><span class="line">                        <span class="keyword">is</span> UiState.Success -&gt; showData(state.<span class="keyword">data</span>)</span><br><span class="line">                        <span class="keyword">is</span> UiState.Error -&gt; showError(state.message)</span><br><span class="line">                    &#125;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="场景二：将回调-API-转换为-Flow（callbackFlow）"><a href="#场景二：将回调-API-转换为-Flow（callbackFlow）" class="headerlink" title="场景二：将回调 API 转换为 Flow（callbackFlow）"></a><strong>场景二：将回调 API 转换为 Flow（callbackFlow）</strong></h3><p><strong>场景描述</strong>：Android 系统中很多 API 是基于回调的（如监听网络状态、传感器数据、Firebase 监听等）。使用 <code>callbackFlow</code> 可以将这些回调优雅地转换为 Flow，并在协程取消时自动清理资源1。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 监听网络状态变化</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">observeNetworkStatus</span><span class="params">(context: <span class="type">Context</span>)</span></span>: Flow&lt;<span class="built_in">Boolean</span>&gt; = callbackFlow &#123;</span><br><span class="line">    <span class="keyword">val</span> connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) <span class="keyword">as</span> ConnectivityManager</span><br><span class="line">    <span class="keyword">val</span> networkCallback = <span class="keyword">object</span> : ConnectivityManager.NetworkCallback() &#123;</span><br><span class="line">        <span class="keyword">override</span> <span class="function"><span class="keyword">fun</span> <span class="title">onAvailable</span><span class="params">(network: <span class="type">Network</span>)</span></span> &#123;</span><br><span class="line">            trySend(<span class="literal">true</span>) <span class="comment">// 发送网络可用事件</span></span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">override</span> <span class="function"><span class="keyword">fun</span> <span class="title">onLost</span><span class="params">(network: <span class="type">Network</span>)</span></span> &#123;</span><br><span class="line">            trySend(<span class="literal">false</span>) <span class="comment">// 发送网络丢失事件</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 注册回调</span></span><br><span class="line">    connectivityManager.registerDefaultNetworkCallback(networkCallback)</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// awaitClose 确保在 Flow 收集被取消时，注销回调，防止内存泄漏</span></span><br><span class="line">    awaitClose &#123;</span><br><span class="line">        connectivityManager.unregisterNetworkCallback(networkCallback)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;.distinctUntilChanged() <span class="comment">// 防止重复发送相同状态</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 使用场景</span></span><br><span class="line">lifecycleScope.launch &#123;</span><br><span class="line">    observeNetworkStatus(context).collect &#123; isConnected -&gt;</span><br><span class="line">        <span class="keyword">if</span> (isConnected) Log.d(<span class="string">&quot;Network&quot;</span>, <span class="string">&quot;网络已连接&quot;</span>)</span><br><span class="line">        <span class="keyword">else</span> Log.d(<span class="string">&quot;Network&quot;</span>, <span class="string">&quot;网络已断开&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="场景三：事件总线与一次性事件（SharedFlow）"><a href="#场景三：事件总线与一次性事件（SharedFlow）" class="headerlink" title="场景三：事件总线与一次性事件（SharedFlow）"></a><strong>场景三：事件总线与一次性事件（SharedFlow）</strong></h3><p><strong>场景描述</strong>：在页面间或组件间传递一次性事件（如显示 Toast、页面跳转、弹窗提示）。<code>SharedFlow</code> 没有初始值，且可以配置缓冲策略，非常适合做事件总线。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">EventViewModel</span> : <span class="type">ViewModel</span></span>() &#123;</span><br><span class="line">    <span class="comment">// 配置 SharedFlow：不重放历史事件，额外缓冲 10 个，溢出时丢弃最旧的</span></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> _events = MutableSharedFlow&lt;String&gt;(</span><br><span class="line">        replay = <span class="number">0</span>,</span><br><span class="line">        extraBufferCapacity = <span class="number">10</span>,</span><br><span class="line">        onBufferOverflow = BufferOverflow.DROP_OLDEST</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">val</span> events: SharedFlow&lt;String&gt; = _events.asSharedFlow()</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">triggerEvent</span><span class="params">(message: <span class="type">String</span>)</span></span> &#123;</span><br><span class="line">        viewModelScope.launch &#123;</span><br><span class="line">            <span class="comment">// 尝试发射事件，如果不阻塞则发射</span></span><br><span class="line">            _events.tryEmit(message)</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 在 Fragment 或 Activity 中收集事件</span></span><br><span class="line">lifecycleScope.launch &#123;</span><br><span class="line">    repeatOnLifecycle(Lifecycle.State.RESUMED) &#123;</span><br><span class="line">        eventViewModel.events.collect &#123; message -&gt;</span><br><span class="line">            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="场景四：数据库-x2F-网络数据流与操作符转换"><a href="#场景四：数据库-x2F-网络数据流与操作符转换" class="headerlink" title="场景四：数据库&#x2F;网络数据流与操作符转换"></a><strong>场景四：数据库&#x2F;网络数据流与操作符转换</strong></h3><p><strong>场景描述</strong>：从 Room 数据库或网络接口获取数据流，并在流中进行数据转换、过滤、线程切换等操作。Flow 提供了丰富的中间操作符。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="number">1.</span> 网络请求（最基础）</span><br><span class="line"><span class="comment">// Repository</span></span><br><span class="line"><span class="keyword">suspend</span> <span class="function"><span class="keyword">fun</span> <span class="title">getUser</span><span class="params">(id: <span class="type">String</span>)</span></span>: User = withContext(Dispatchers.IO) &#123;</span><br><span class="line">    api.getUser(id)</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// ViewModel</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">loadUser</span><span class="params">(id: <span class="type">String</span>)</span></span> &#123;</span><br><span class="line">    viewModelScope.launch &#123;</span><br><span class="line">        _uiState.value = UiState.Loading</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            _uiState.value = UiState.Success(repository.getUser(id))</span><br><span class="line">        &#125; <span class="keyword">catch</span> (e: Exception) &#123;</span><br><span class="line">            _uiState.value = UiState.Error(e)</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">要点：viewModelScope 自动随 ViewModel 销毁取消；Dispatchers.IO 切到 IO 线程。</span><br><span class="line">---</span><br><span class="line"><span class="number">2.</span> 数据库观察 / 本地数据流（Room + Flow）</span><br><span class="line"><span class="comment">// DAO</span></span><br><span class="line"><span class="meta">@Dao</span></span><br><span class="line"><span class="class"><span class="keyword">interface</span> <span class="title">UserDao</span> </span>&#123;</span><br><span class="line">    <span class="meta">@Query(<span class="string">&quot;SELECT * FROM users&quot;</span>)</span></span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">observeAll</span><span class="params">()</span></span>: Flow&lt;List&lt;User&gt;&gt;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// ViewModel</span></span><br><span class="line"><span class="keyword">val</span> users: StateFlow&lt;List&lt;User&gt;&gt; = userDao.observeAll()</span><br><span class="line">    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(<span class="number">5000</span>), emptyList())</span><br><span class="line">场景：数据变化自动刷新 UI，无需手动通知。Room 原生支持返回 Flow。</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">UserRepository</span></span>(<span class="keyword">private</span> <span class="keyword">val</span> api: UserApi, <span class="keyword">private</span> <span class="keyword">val</span> dao: UserDao) &#123;</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 获取用户数据流，并在 IO 线程执行</span></span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">getUsers</span><span class="params">()</span></span>: Flow&lt;List&lt;User&gt;&gt; = flow &#123;</span><br><span class="line">        <span class="comment">// 模拟从网络获取并写入数据库</span></span><br><span class="line">        <span class="keyword">val</span> networkUsers = api.fetchUsers()</span><br><span class="line">        dao.insertUsers(networkUsers)</span><br><span class="line">        <span class="comment">// 从数据库读取最新数据发射出去</span></span><br><span class="line">        emitAll(dao.getUsersFlow()) </span><br><span class="line">    &#125;.flowOn(Dispatchers.IO) <span class="comment">// 指定上游在 IO 线程执行</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 组合多个 Flow</span></span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">getCombinedData</span><span class="params">()</span></span>: Flow&lt;UiModel&gt; &#123;</span><br><span class="line">        <span class="keyword">return</span> dao.getUsersFlow()</span><br><span class="line">            .map &#123; users -&gt; users.filter &#123; it.isActive &#125; &#125; <span class="comment">// 过滤活跃用户</span></span><br><span class="line">            .map &#123; activeUsers -&gt; UiModel(activeUsers) &#125;   <span class="comment">// 转换为 UI 模型</span></span><br><span class="line">            .distinctUntilChanged()                        <span class="comment">// 去重，防止无效刷新</span></span><br><span class="line">            .<span class="keyword">catch</span> &#123; e -&gt; emit(UiModel(emptyList())) &#125;     <span class="comment">// 异常捕获与兜底</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="💡-核心避坑指南"><a href="#💡-核心避坑指南" class="headerlink" title="💡 核心避坑指南"></a><strong>💡 核心避坑指南</strong></h3><ol>
+<li><strong>生命周期安全</strong>：在 UI 层收集 Flow 时，务必使用 <code>lifecycleScope.launch</code> 配合 <code>repeatOnLifecycle</code>，避免在后台时更新 UI 导致崩溃或内存泄漏。</li>
+<li><strong>线程切换</strong>：使用 <code>flowOn(Dispatchers.IO)</code> 切换上游的执行线程，下游的 <code>collect</code> 默认在调用者的协程上下文中执行（如主线程）。</li>
+<li><strong>异常处理</strong>：Flow 的异常处理应使用 <code>catch</code> 操作符，而不是在 <code>collect</code> 内部使用 <code>try-catch</code>（除非需要捕获收集过程中的异常）。同时，不要吞掉 <code>CancellationException</code>，它是协程取消的控制信号。</li>
+<li><strong>冷流与热流</strong>：普通的 <code>flow &#123; &#125;</code> 是冷流，每次 <code>collect</code> 都会重新执行代码块；<code>StateFlow</code> 和 <code>SharedFlow</code> 是热流，它们在创建时就开始运行，适合共享状态。</li>
+</ol>
+<hr>
+<blockquote>
+<p>Flow的并发操作（如合并、缓冲、并行）在复杂交互中也很常用。在 Android 开发中，面对复杂的交互和数据处理，Flow 提供了强大的并发操作符来应对合并、缓冲和并行处理等需求。</p>
+</blockquote>
+<p>以下是这些高频场景的代码示例与解析：</p>
+<h3 id="场景一：多数据源合并与组合（zip-x2F-combine-x2F-merge）"><a href="#场景一：多数据源合并与组合（zip-x2F-combine-x2F-merge）" class="headerlink" title="场景一：多数据源合并与组合（zip &#x2F; combine &#x2F; merge）"></a><strong>场景一：多数据源合并与组合（zip &#x2F; combine &#x2F; merge）</strong></h3><p><strong>场景描述</strong>：在 MVVM 架构中，我们经常需要同时请求多个接口（如用户信息 + 用户权限），或者组合多个独立的数据流（如搜索框输入 + 网络建议 + 本地历史）来驱动 UI 更新。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 1. zip：严格一一配对，等待双方都有新值时才触发组合。适用于强关联数据（如并行请求两个接口并合并结果）</span></span><br><span class="line"><span class="keyword">val</span> userInfoFlow = api.getUserInfo() <span class="comment">// Flow&lt;User&gt;</span></span><br><span class="line"><span class="keyword">val</span> userPermFlow = api.getUserPermissions() <span class="comment">// Flow&lt;List&lt;Permission&gt;&gt;</span></span><br><span class="line"></span><br><span class="line">userInfoFlow.zip(userPermFlow) &#123; user, permissions -&gt;</span><br><span class="line">    UiModel(user, permissions)</span><br><span class="line">&#125;.collect &#123; uiModel -&gt;</span><br><span class="line">    updateUI(uiModel)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. combine：基于“最新值驱动”，任一数据源发射新值，就使用对方最新的值进行组合。适用于弱耦合场景</span></span><br><span class="line"><span class="keyword">val</span> searchQueryFlow = searchBox.textChanges() <span class="comment">// Flow&lt;String&gt;</span></span><br><span class="line"><span class="keyword">val</span> localHistoryFlow = dao.getSearchHistory() <span class="comment">// Flow&lt;List&lt;String&gt;&gt;</span></span><br><span class="line"></span><br><span class="line">searchQueryFlow.combine(localHistoryFlow) &#123; query, history -&gt;</span><br><span class="line">    <span class="comment">// 只要搜索词或历史记录有更新，就重新计算并组合</span></span><br><span class="line">    buildSearchResult(query, history)</span><br><span class="line">&#125;.collect &#123; result -&gt;</span><br><span class="line">    showSuggestions(result)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. merge：将多个流合并为一个流，元素按实际发出的时间依次发射。适用于事件总线类需求</span></span><br><span class="line"><span class="keyword">val</span> clickEventFlow = button.clicks() <span class="comment">// Flow&lt;Unit&gt;</span></span><br><span class="line"><span class="keyword">val</span> swipeEventFlow = recyclerView.swipeEvents() <span class="comment">// Flow&lt;Unit&gt;</span></span><br><span class="line"></span><br><span class="line">merge(clickEventFlow, swipeEventFlow).collect &#123;</span><br><span class="line">    handleUserInteraction()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="场景二：并发请求与批量处理（flatMapMerge）"><a href="#场景二：并发请求与批量处理（flatMapMerge）" class="headerlink" title="场景二：并发请求与批量处理（flatMapMerge）"></a><strong>场景二：并发请求与批量处理（flatMapMerge）</strong></h3><p><strong>场景描述</strong>：当你需要处理一批任务，例如根据商品 ID 列表并发拉取 N 个商品详情，或者并发下载并解析多张图片时。<code>flatMapMerge</code> 可以控制并发度，将单个元素转换为子流并发执行，最后合并结果。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 假设有一批商品 ID</span></span><br><span class="line"><span class="keyword">val</span> productIdsFlow = dao.getProductIds() <span class="comment">// Flow&lt;List&lt;Int&gt;&gt;</span></span><br><span class="line"></span><br><span class="line">productIdsFlow</span><br><span class="line">    .flatMapMerge(concurrency = <span class="number">4</span>) &#123; idList -&gt; <span class="comment">// 最多同时并发处理 4 个子流</span></span><br><span class="line">        flow &#123;</span><br><span class="line">            <span class="comment">// 模拟并发网络请求</span></span><br><span class="line">            <span class="keyword">val</span> details = api.batchFetchDetails(idList)</span><br><span class="line">            emit(details)</span><br><span class="line">        &#125;.flowOn(Dispatchers.IO) <span class="comment">// 子流内部切到 IO 线程</span></span><br><span class="line">    &#125;</span><br><span class="line">    .collect &#123; detailList -&gt;</span><br><span class="line">        <span class="comment">// 结果交错到达，更新 UI</span></span><br><span class="line">        adapter.submitList(detailList)</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<p><em>注：如果希望顺序执行不并发，可以使用 <code>flatMapConcat</code>；如果希望新元素到来时取消旧任务只保留最新结果，可以使用 <code>flatMapLatest</code>。</em></p>
+<h3 id="场景三：背压处理与缓冲策略（buffer-x2F-conflate-x2F-collectLatest）"><a href="#场景三：背压处理与缓冲策略（buffer-x2F-conflate-x2F-collectLatest）" class="headerlink" title="场景三：背压处理与缓冲策略（buffer &#x2F; conflate &#x2F; collectLatest）"></a><strong>场景三：背压处理与缓冲策略（buffer &#x2F; conflate &#x2F; collectLatest）</strong></h3><p><strong>场景描述</strong>：当数据生产速度大于消费速度时（如高频传感器数据、快速连续的用户输入），需要处理背压问题。Flow 提供了多种策略来防止内存溢出或 UI 卡顿。</p>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 1. buffer：建立缓冲区，允许生产者在消费者处理时继续发射后续值，提升吞吐量，不丢失数据。</span></span><br><span class="line"><span class="comment">// 适用于文件下载进度、批量数据处理等不能丢失中间状态的场景。</span></span><br><span class="line">flow &#123;</span><br><span class="line">    repeat(<span class="number">5</span>) &#123; i -&gt;</span><br><span class="line">        delay(<span class="number">50</span>) <span class="comment">// 模拟快速生产</span></span><br><span class="line">        emit(i)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;.buffer(capacity = <span class="number">10</span>) <span class="comment">// 容量为 10 的缓冲区</span></span><br><span class="line">.collect &#123; </span><br><span class="line">    delay(<span class="number">100</span>) <span class="comment">// 模拟慢速消费</span></span><br><span class="line">    println(<span class="string">&quot;处理数据: <span class="variable">$it</span>&quot;</span>) </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. conflate：丢弃中间值，只保留最新值。</span></span><br><span class="line"><span class="comment">// 适用于 UI 连续进度更新、股票行情等只关心最新状态的场景。</span></span><br><span class="line">locationFlow.conflate()</span><br><span class="line">    .collect &#123; latestLocation -&gt;</span><br><span class="line">        updateMapPosition(latestLocation)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. collectLatest：新值到来时，取消前一个值的处理协程。</span></span><br><span class="line"><span class="comment">// 适用于搜索建议、图片解码等可取消的耗时任务。</span></span><br><span class="line">searchQueryFlow</span><br><span class="line">    .debounce(<span class="number">300</span>) <span class="comment">// 防抖</span></span><br><span class="line">    .collectLatest &#123; query -&gt;</span><br><span class="line">        <span class="comment">// 如果用户快速输入，前一次的网络请求会被自动取消</span></span><br><span class="line">        <span class="keyword">val</span> results = api.search(query)</span><br><span class="line">        showResults(results)</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="场景四：冷流转热流与状态共享（shareIn-x2F-stateIn）"><a href="#场景四：冷流转热流与状态共享（shareIn-x2F-stateIn）" class="headerlink" title="场景四：冷流转热流与状态共享（shareIn &#x2F; stateIn）"></a><strong>场景四：冷流转热流与状态共享（shareIn &#x2F; stateIn）</strong></h3><p><strong>场景描述</strong>：普通的 <code>flow &#123; &#125;</code> 是冷流，每次 <code>collect</code> 都会重新执行代码块。如果多个 UI 组件需要共享同一个数据源（如多个 Fragment 监听同一个位置更新），可以使用 <code>shareIn</code> 或 <code>stateIn</code> 将其转换为热流，<strong>避免重复请求，提升性能</strong>。</p>
+<h4 id="核心用法对比"><a href="#核心用法对比" class="headerlink" title="核心用法对比"></a>核心用法对比</h4><table>
+<thead>
+<tr>
+<th>特性</th>
+<th><code>stateIn</code></th>
+<th><code>shareIn</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>返回类型</strong></td>
+<td><code>StateFlow&lt;T&gt;</code></td>
+<td><code>SharedFlow&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><strong>核心参数</strong></td>
+<td><code>initialValue</code> (必须提供初始值)</td>
+<td><code>replay</code> (可选，默认 0，重放数量)</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>状态管理（如 UI 状态、用户信息）</td>
+<td>事件广播（如 Toast、页面跳转）</td>
+</tr>
+<tr>
+<td><strong>新订阅者</strong></td>
+<td>立即收到最新状态值</td>
+<td>默认不接收历史，仅接收新事件</td>
+</tr>
+</tbody></table>
+<h4 id="关键参数：SharingStarted-启动策略"><a href="#关键参数：SharingStarted-启动策略" class="headerlink" title="关键参数：SharingStarted 启动策略"></a><strong>关键参数：</strong><code>SharingStarted</code> <strong>启动策略</strong></h4><p>无论是 <code>stateIn</code> 还是 <code>shareIn</code>，都需要传入一个 <code>CoroutineScope</code> 和 <code>SharingStarted</code> 策略。<code>SharingStarted</code> 决定了上游冷流的生命周期：</p>
+<ol>
+<li>**<code>SharingStarted.Eagerly</code>**：立即启动，不管有没有订阅者。适合应用启动时就需要预加载的数据（如全局配置）。</li>
+<li>**<code>SharingStarted.Lazily</code>**：懒加载，第一个订阅者出现时启动，但即使所有订阅者都退出，上游流依然保持活跃并缓存数据。</li>
+<li><strong><code>SharingStarted.WhileSubscribed(...)</code><strong>：</strong>最常用</strong>。有订阅者时启动，最后一个订阅者退出后停止（可配置超时时间）。非常适合与 UI 生命周期绑定的数据流，能有效节省资源。</li>
+</ol>
+<p><strong>代码示例</strong>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">LocationRepository</span></span>(<span class="keyword">private</span> <span class="keyword">val</span> locationClient: FusedLocationProviderClient) &#123;</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 底层冷流，每次收集都会注册新的回调</span></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> locationFlow: Flow&lt;Location&gt; = callbackFlow &#123;</span><br><span class="line">        <span class="comment">// ... 注册位置回调逻辑</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 转换为热流：多个收集者共享同一个位置监听，且在后台时保持活跃 5 秒</span></span><br><span class="line">    <span class="keyword">val</span> sharedLocationFlow: SharedFlow&lt;Location&gt; = locationFlow</span><br><span class="line">        .shareIn(</span><br><span class="line">            scope = viewModelScope,</span><br><span class="line">            started = SharingStarted.WhileSubscribed(<span class="number">5000</span>),</span><br><span class="line">            replay = <span class="number">1</span> <span class="comment">// 重放最新的一个值</span></span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 转换为 StateFlow：带有初始值，自动去重，适合 UI 状态管理</span></span><br><span class="line">    <span class="keyword">val</span> locationStateFlow: StateFlow&lt;Location?&gt; = locationFlow</span><br><span class="line">        .stateIn(</span><br><span class="line">            scope = viewModelScope,</span><br><span class="line">            started = SharingStarted.WhileSubscribed(<span class="number">5000</span>),</span><br><span class="line">            initialValue = <span class="literal">null</span></span><br><span class="line">        )</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="💡-核心避坑与最佳实践"><a href="#💡-核心避坑与最佳实践" class="headerlink" title="💡 核心避坑与最佳实践"></a><strong>💡 核心避坑与最佳实践</strong></h3><ol>
+<li><p><strong>并发度控制</strong>：使用 <code>flatMapMerge</code> 时务必设置合理的 <code>concurrency</code> 参数，避免瞬间发起过多网络请求导致 OOM 或被服务端限流。</p>
+</li>
+<li><p><strong>线程切换边界</strong>：<code>flowOn</code> 会将其上游的所有操作移动到指定线程，并在边界处自动添加缓冲通道。通常将耗时操作（网络&#x2F;数据库）放在 <code>flowOn(Dispatchers.IO)</code> 之上，UI 更新放在 <code>collect</code> 中。</p>
+</li>
+<li><p><strong>热流的生命周期</strong>：使用 <code>shareIn</code> 或 <code>stateIn</code> 时，推荐使用 <code>SharingStarted.WhileSubscribed(5000)</code>，这样在 UI 不可见 5 秒后会自动停止上游生产，既省电又避免内存泄漏。</p>
+</li>
+<li><p>千万不要在函数内部使用 <code>shareIn</code> 或 <code>stateIn</code>创建新的流实例！</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// ❌ 错误示范：每次调用该函数都会创建一个新的热流，导致内存泄漏</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">getUser</span><span class="params">()</span></span>: StateFlow&lt;User&gt; &#123;</span><br><span class="line">    <span class="keyword">return</span> userRepository.getUserFlow()</span><br><span class="line">        .stateIn(viewModelScope, SharingStarted.Lazily, User.Empty)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// ✅ 正确示范：作为类的属性声明，确保全局唯一实例</span></span><br><span class="line"><span class="keyword">val</span> user: StateFlow&lt;User&gt; = userRepository.getUserFlow()</span><br><span class="line">    .stateIn(viewModelScope, SharingStarted.Lazily, User.Empty)</span><br></pre></td></tr></table></figure>
+
+<p>如果在函数中调用，每次调用都会生成一个新的 <code>SharedFlow</code> 或 <code>StateFlow</code> 实例，这些实例会一直保持在内存中直到作用域被取消，从而引发严重的内存泄漏和性能问题。</p>
+</li>
+<li><p><strong>异常处理</strong>：在并发操作（如 <code>flatMapMerge</code>）中，如果任意一个子流抛出异常，整个合并流都会失败并取消其他子流。如果需要隔离错误，应在子流内部使用 <code>catch</code> 操作符进行兜底。</p>
+</li>
+</ol>
+<hr>
+<h3 id="补充热知识"><a href="#补充热知识" class="headerlink" title="补充热知识"></a>补充热知识</h3><h4 id="repeatOnLifecycle-和flowWithLifecycle"><a href="#repeatOnLifecycle-和flowWithLifecycle" class="headerlink" title="repeatOnLifecycle()和flowWithLifecycle()"></a>repeatOnLifecycle()和flowWithLifecycle()</h4><p><code>repeatOnLifecycle()</code> 和 <code>flowWithLifecycle()</code> 都是 Android Jetpack 提供的用于在 UI 层安全收集 Flow 的工具，它们的核心目的都是<strong>防止内存泄漏</strong>和<strong>避免后台更新 UI 导致的崩溃或资源浪费</strong>。</p>
+<p>虽然它们的目标一致，但在底层机制、适用场景和代码结构上有着明显的区别。</p>
+<h5 id="核心差异对比"><a href="#核心差异对比" class="headerlink" title="核心差异对比"></a><strong>核心差异对比</strong></h5><table>
+<thead>
+<tr>
+<th>特性</th>
+<th><code>repeatOnLifecycle()</code></th>
+<th><code>flowWithLifecycle()</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>函数类型</strong></td>
+<td><strong>挂起函数</strong>（需配合 <code>lifecycleScope.launch</code>）</td>
+<td><strong>Flow 操作符</strong>（直接作用于 Flow 链）</td>
+</tr>
+<tr>
+<td><strong>底层机制</strong></td>
+<td><strong>取消 + 重建</strong>（离开状态取消协程，返回时重新执行代码块）</td>
+<td>**内部使用 <code>callbackFlow</code>**（调整上游上下文，添加缓冲语义）</td>
+</tr>
+<tr>
+<td><strong>多流收集</strong></td>
+<td><strong>完美支持</strong>（在代码块内用 <code>launch</code> 并发收集多个流）</td>
+<td><strong>不推荐</strong>（每个流需单独调用，易导致代码冗余）</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>收集多个 Flow，或需要复杂生命周期控制的场景</td>
+<td>仅收集单个 Flow，追求代码简洁的场景</td>
+</tr>
+</tbody></table>
+<h5 id="深度解析与实战用法"><a href="#深度解析与实战用法" class="headerlink" title="深度解析与实战用法"></a><strong>深度解析与实战用法</strong></h5><h5 id="1-repeatOnLifecycle-：官方首选的“取消-重建”机制"><a href="#1-repeatOnLifecycle-：官方首选的“取消-重建”机制" class="headerlink" title="1. repeatOnLifecycle()：官方首选的“取消+重建”机制"></a><strong>1.</strong> <code>repeatOnLifecycle()</code><strong>：官方首选的“取消+重建”机制</strong></h5><p>它是 Android 官方<strong>唯一推荐</strong>的 Flow 收集方式。它的底层逻辑是：当生命周期达到指定状态（如 <code>STARTED</code>）时，启动一个新的协程执行代码块；当生命周期低于该状态（如退到后台 <code>STOPPED</code>）时，<strong>彻底取消</strong>该协程；当再次回到前台时，<strong>重新启动</strong>一个新协程。</p>
+<p><strong>典型用法 1：收集单个 Flow</strong></p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line">viewLifecycleOwner.lifecycleScope.launch &#123;</span><br><span class="line">    <span class="comment">// 当生命周期 &gt;= STARTED 时启动，&lt; STARTED 时取消</span></span><br><span class="line">    repeatOnLifecycle(Lifecycle.State.STARTED) &#123;</span><br><span class="line">        viewModel.uiState.collect &#123; state -&gt;</span><br><span class="line">            updateUi(state)</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>典型用法 2：并发收集多个 Flow（核心优势）</strong><br>如果一个页面需要同时观察状态流和事件流，必须在 <code>repeatOnLifecycle</code> 内部使用 <code>launch</code> 开启子协程，否则前面的 <code>collect</code> 会阻塞后面的代码：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line">viewLifecycleOwner.lifecycleScope.launch &#123;</span><br><span class="line">    repeatOnLifecycle(Lifecycle.State.STARTED) &#123;</span><br><span class="line">        <span class="comment">// 并发收集 UI 状态</span></span><br><span class="line">        launch &#123;</span><br><span class="line">            viewModel.uiState.collect &#123; render(it) &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">// 并发收集一次性事件（如 Toast）</span></span><br><span class="line">        launch &#123;</span><br><span class="line">            viewModel.toastEvents.collect &#123; showToast(it) &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-flowWithLifecycle-：单流收集的语法糖"><a href="#2-flowWithLifecycle-：单流收集的语法糖" class="headerlink" title="2. flowWithLifecycle()：单流收集的语法糖"></a><strong>2.</strong> <code>flowWithLifecycle()</code><strong>：单流收集的语法糖</strong></h5><p>它是一个 Flow 操作符，内部其实也是依赖 <code>repeatOnLifecycle</code> 实现的。它的作用是让单个 Flow 具备生命周期感知能力，省去了外层嵌套 <code>launch</code> 和 <code>repeatOnLifecycle</code> 的样板代码。</p>
+<p><strong>典型用法：仅收集单个 Flow</strong></p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line">viewLifecycleOwner.lifecycleScope.launch &#123;</span><br><span class="line">    viewModel.uiState</span><br><span class="line">        .flowWithLifecycle(viewLifecycleOwner.lifecycle, Lifecycle.State.STARTED)</span><br><span class="line">        .collect &#123; state -&gt;</span><br><span class="line">            updateUi(state)</span><br><span class="line">        &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><em>注意：如果用它来收集多个 Flow，你需要写多个 <code>launch</code> 块，代码反而变得臃肿，因此官方建议它仅用于单流场景。</em></p>
+<h5 id="避坑指南与最佳实践"><a href="#避坑指南与最佳实践" class="headerlink" title="避坑指南与最佳实践"></a><strong>避坑指南与最佳实践</strong></h5><ol>
+<li><strong>Fragment 中的生命周期陷阱</strong>：<br>在 Fragment 中，<strong>务必使用 <code>viewLifecycleOwner</code></strong> 而不是 <code>lifecycleOwner</code>。因为 Fragment 的 View 销毁（<code>onDestroyView</code>）早于 Fragment 本身销毁（<code>onDestroy</code>），如果使用 <code>lifecycleOwner</code>，当 View 销毁但 Fragment 还在后台时，Flow 仍在收集并尝试更新已销毁的 UI，会导致内存泄漏或 <code>NullPointerException</code>。</li>
+<li><strong>为什么不用 <code>launchWhenStarted</code>？</strong><br>旧版的 <code>launchWhenStarted</code> 在页面退到后台时只是<strong>挂起（suspend）</strong>协程，上游的数据流（如网络请求、传感器）依然在后台活跃并消耗资源。而 <code>repeatOnLifecycle</code> 是<strong>取消（cancel）</strong>协程，能彻底切断上游，释放资源。</li>
+<li><strong>Jetpack Compose 中的替代方案</strong>：<br>如果你在使用 Compose，不需要手动写这两个 API。收集状态请使用 <code>collectAsStateWithLifecycle()</code>，处理一次性事件请使用 <code>LaunchedEffect</code>。</li>
+</ol>
+<h4 id="StateFlow和SharedFlow的区别"><a href="#StateFlow和SharedFlow的区别" class="headerlink" title="StateFlow和SharedFlow的区别"></a>StateFlow和SharedFlow的区别</h4><p><code>StateFlow</code> 和 <code>SharedFlow</code> 都是 Kotlin 协程中用于处理数据流的热流（Hot Flow），但它们在底层机制、设计初衷和使用场景上有着本质的区别。</p>
+<p>一句话概括它们的判据：<strong>需要知道“当前应该是什么”用 <code>StateFlow</code>，需要知道“刚刚发生过什么”用 <code>SharedFlow</code>。</strong></p>
+<h5 id="核心差异对比-1"><a href="#核心差异对比-1" class="headerlink" title="核心差异对比"></a><strong>核心差异对比</strong></h5><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>StateFlow</th>
+<th>SharedFlow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心定位</strong></td>
+<td>状态容器，持有单一的最新状态值</td>
+<td>通用事件流，广播一系列事件或数据</td>
+</tr>
+<tr>
+<td><strong>初始值</strong></td>
+<td><strong>必须</strong>提供初始值（如 <code>MutableStateFlow(0)</code>）</td>
+<td><strong>可选</strong>，默认无初始值</td>
+</tr>
+<tr>
+<td><strong>新订阅者行为</strong></td>
+<td>订阅时<strong>立即</strong>收到当前的最新值</td>
+<td>默认不接收历史数据，仅接收订阅后发出的新数据</td>
+</tr>
+<tr>
+<td><strong>数据更新方式</strong></td>
+<td>通过 <code>value</code> 属性直接赋值修改</td>
+<td>通过 <code>emit()</code> 或 <code>tryEmit()</code> 挂起函数发送</td>
+</tr>
+<tr>
+<td><strong>去重机制</strong></td>
+<td><strong>有</strong>，连续设置相同的值（基于 <code>equals</code>）不会触发发射</td>
+<td><strong>无</strong>，每次 <code>emit</code> 都会触发发射</td>
+</tr>
+<tr>
+<td><strong>缓存与重放</strong></td>
+<td>固定 <code>replay = 1</code>，仅保留最新值，旧值会被覆盖（Conflation）</td>
+<td><code>replay</code> 可自定义（默认 0），可配置多个历史数据的重放</td>
+</tr>
+<tr>
+<td><strong>缓冲与背压</strong></td>
+<td>无额外缓冲区，溢出策略固定为挂起发送者</td>
+<td>可配置 <code>extraBufferCapacity</code> 和 <code>onBufferOverflow</code>（如 <code>DROP_OLDEST</code>）</td>
+</tr>
+</tbody></table>
+<h5 id="典型使用场景"><a href="#典型使用场景" class="headerlink" title="典型使用场景"></a><strong>典型使用场景</strong></h5><ul>
+<li><strong>推荐使用 StateFlow 的场景（状态管理）</strong>：<ul>
+<li><strong>UI 状态展示</strong>：如列表数据、加载状态（Loading&#x2F;Success&#x2F;Error）、用户信息等。</li>
+<li><strong>全局状态持有</strong>：如应用的主题配置、用户的登录状态等。</li>
+<li><strong>优势</strong>：它的“去重”和“合并”特性非常适合 UI 渲染，能有效避免不必要的重复重组；同时新页面进入时能立刻拿到当前状态，不会出现界面空白。</li>
+</ul>
+</li>
+<li><strong>推荐使用 SharedFlow 的场景（事件广播）</strong>：<ul>
+<li><strong>一次性事件</strong>：如显示 Toast 提示、触发页面导航、弹出对话框等。</li>
+<li><strong>事件总线（EventBus）</strong>：如网络状态变化通知、多模块间的消息传递。</li>
+<li><strong>优势</strong>：它不会去重，能确保每一个事件都被触发；且可以通过配置 <code>replay = 0</code> 确保新订阅者不会收到过期的旧事件，避免“重复弹窗”或“页面莫名跳转”的经典陷阱。</li>
+</ul>
+</li>
+</ul>
+<h5 id="架构设计建议"><a href="#架构设计建议" class="headerlink" title="架构设计建议"></a><strong>架构设计建议</strong></h5><p>在现代化的 Android 架构（如 MVVM + MVI）中，通常会将两者结合使用。例如在 ViewModel 中：</p>
+<ul>
+<li>用 <code>StateFlow</code> 暴露页面的整体 UI 状态（如 <code>UiState</code>）。</li>
+<li>用 <code>SharedFlow</code>（或 <code>Channel</code>）处理一次性的副作用事件（如 <code>NavigationEvent</code>）。</li>
+</ul>
+<p><strong>避坑提示</strong>：千万不要用 <code>StateFlow</code> 来发送一次性事件。因为 <code>StateFlow</code> 会缓存最新值，当用户离开页面再返回（重新订阅）时，会立刻收到上一次的事件值，导致 Toast 重复弹出或页面重复跳转。</p>
+<h4 id="emit-和tryEmit"><a href="#emit-和tryEmit" class="headerlink" title="emit()和tryEmit()"></a>emit()和tryEmit()</h4><p>在 Kotlin 协程的 <code>MutableSharedFlow</code> 和 <code>MutableStateFlow</code> 中，<code>emit()</code> 和 <code>tryEmit()</code> 都用于发送数据，但它们的核心区别在于<strong>是否挂起</strong>以及<strong>对背压（缓冲区满）的处理方式</strong>。</p>
+<h5 id="核心差异对比-2"><a href="#核心差异对比-2" class="headerlink" title="核心差异对比"></a><strong>核心差异对比</strong></h5><table>
+<thead>
+<tr>
+<th>特性</th>
+<th><code>emit()</code></th>
+<th><code>tryEmit()</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>函数类型</strong></td>
+<td><strong>挂起函数</strong>（<code>suspend</code>）</td>
+<td><strong>普通函数</strong>（非挂起）</td>
+</tr>
+<tr>
+<td><strong>返回值</strong></td>
+<td>无（<code>Unit</code>）</td>
+<td><code>Boolean</code>（<code>true</code> 成功，<code>false</code> 失败）</td>
+</tr>
+<tr>
+<td><strong>缓冲区满时行为</strong></td>
+<td><strong>挂起等待</strong>，直到有空间可用（保证数据不丢失）</td>
+<td>**立即返回 <code>false</code>**，丢弃数据（不保证送达）</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>协程内部，需要保证数据可靠送达</td>
+<td>普通函数&#x2F;回调中，允许数据丢失（即发即忘）</td>
+</tr>
+</tbody></table>
+<h5 id="深度解析：背压与缓冲区"><a href="#深度解析：背压与缓冲区" class="headerlink" title="深度解析：背压与缓冲区"></a><strong>深度解析：背压与缓冲区</strong></h5><p>这两个函数的行为差异，本质上是由 <code>MutableSharedFlow</code> 的缓冲区配置（<code>extraBufferCapacity</code> 和 <code>onBufferOverflow</code>）决定的：</p>
+<ul>
+<li><strong><code>emit()</code> 的挂起机制</strong>：当消费者处理速度跟不上生产者，导致缓冲区满时，<code>emit()</code> 会挂起当前协程，暂停生产数据，直到消费者腾出空间。这是一种<strong>背压（Backpressure）</strong>机制，能确保数据绝对不丢失。</li>
+<li><strong><code>tryEmit()</code> 的快速失败</strong>：它不会挂起。如果缓冲区有空间，立即发送并返回 <code>true</code>；如果缓冲区满，直接返回 <code>false</code> 并丢弃该数据。</li>
+</ul>
+<p><strong>⚠️ 避坑指南</strong>：如果 <code>MutableSharedFlow</code> 的 <code>extraBufferCapacity</code> 为 0（默认值），且没有活跃的订阅者，<code>tryEmit()</code> 会直接返回 <code>false</code> 并丢弃数据。因此，使用 <code>tryEmit()</code> 时，<strong>务必配置合理的缓冲区大小</strong>（如 <code>extraBufferCapacity = 1</code> 或更大）。</p>
+<h5 id="实战代码示例"><a href="#实战代码示例" class="headerlink" title="实战代码示例"></a><strong>实战代码示例</strong></h5><h5 id="1-emit-的典型用法（协程内，保证送达）"><a href="#1-emit-的典型用法（协程内，保证送达）" class="headerlink" title="1. emit() 的典型用法（协程内，保证送达）"></a><strong>1.</strong> <code>emit()</code> <strong>的典型用法（协程内，保证送达）</strong></h5><p>在协程中，优先使用 <code>emit()</code>，它能优雅地处理背压问题：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="keyword">val</span> sharedFlow = MutableSharedFlow&lt;<span class="built_in">Int</span>&gt;(</span><br><span class="line">    replay = <span class="number">0</span>,</span><br><span class="line">    extraBufferCapacity = <span class="number">2</span>, <span class="comment">// 配置缓冲区</span></span><br><span class="line">    onBufferOverflow = BufferOverflow.SUSPEND <span class="comment">// 默认策略：满时挂起</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">viewModelScope.launch &#123;</span><br><span class="line">    <span class="comment">// 在协程中使用 emit，缓冲区满时会自动挂起等待</span></span><br><span class="line">    sharedFlow.emit(<span class="number">1</span>) </span><br><span class="line">    sharedFlow.emit(<span class="number">2</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h5 id="2-tryEmit-的典型用法（回调-x2F-普通函数中，即发即忘）"><a href="#2-tryEmit-的典型用法（回调-x2F-普通函数中，即发即忘）" class="headerlink" title="2. tryEmit() 的典型用法（回调&#x2F;普通函数中，即发即忘）"></a><strong>2.</strong> <code>tryEmit()</code> <strong>的典型用法（回调&#x2F;普通函数中，即发即忘）</strong></h5><p>在非协程环境（如 UI 点击事件、第三方 SDK 回调）中，无法调用挂起函数，此时必须使用 <code>tryEmit()</code>：</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 必须配置缓冲区，否则 tryEmit 极易失败</span></span><br><span class="line"><span class="keyword">val</span> eventFlow = MutableSharedFlow&lt;String&gt;(</span><br><span class="line">    replay = <span class="number">0</span>,</span><br><span class="line">    extraBufferCapacity = <span class="number">10</span>, </span><br><span class="line">    onBufferOverflow = BufferOverflow.DROP_OLDEST <span class="comment">// 满时丢弃最旧数据</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment">// 在普通函数或回调中使用</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">onButtonClick</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> success = eventFlow.tryEmit(<span class="string">&quot;Button_Clicked&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> (!success) &#123;</span><br><span class="line">        <span class="comment">// 处理发送失败的情况（如记录日志）</span></span><br><span class="line">        Log.w(<span class="string">&quot;Flow&quot;</span>, <span class="string">&quot;事件发送失败，缓冲区已满&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h5 id="总结选型建议"><a href="#总结选型建议" class="headerlink" title="总结选型建议"></a><strong>总结选型建议</strong></h5><ul>
+<li>**优先使用 <code>emit()</code>**：只要你处于协程或挂起函数中，且业务逻辑要求数据必须可靠送达，就使用 <code>emit()</code>。</li>
+<li>**特定场景使用 <code>tryEmit()</code>**：当你处于非挂起上下文（如传统回调、监听器），或者处理高频事件（如直播间弹幕、实时传感器数据）且允许丢失部分数据时，使用 <code>tryEmit()</code>。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://gun-ctrl.github.io">搬码人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://gun-ctrl.github.io/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/">https://gun-ctrl.github.io/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://gun-ctrl.github.io" target="_blank">搬码人’s Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Android%E9%9A%8F%E7%AC%94/">Android随笔</a></div><div class="post-share"><div class="social-share" data-image="/img/kasa.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechatpay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechatpay.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2023/09/15/CSR_SSR_SSG_ISR%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88/" title="CSR_SSR_SSG_ISR渲染方案"><img class="cover" src="/img/jide.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">CSR_SSR_SSG_ISR渲染方案</div></div><div class="info-2"><div class="info-item-1"> 一、核心概念对比    CSR（客户端渲染） SSR（服务端渲染） SSG（静态站点生成） ISR（增量静态再生）    渲染位置 浏览器 服务器 构建时 构建时 + 按需更新   HTML 生成时机 运行时（浏览器） 每次请求时 build 时一次性生成 构建时生成，过期后按需重新生成   首屏速度 慢（需下载 JS 后渲染） 快（直接返回 HTML） 最快（直接返回静态文件） 快（静态文件 + 按需更新）   SEO 差（爬虫可能拿不到内容） 好 最好 好   服务器压力 低（静态资源） 高（每次请求都要渲染） 低（CDN 分发） 低（CDN + 按需渲染）   适用场景 后台管理系统、SPA 动态内容多、SEO 要求高 内容不常变化的页面 内容会变化但不要求实时    二、CSR（客户端渲染）2.1 工作原理用户请求 → 服务器返回空 HTML + JS → 浏览器下载 JS → JS 执行渲染页面  &lt;!-- 服务器返回的 HTML（几乎为空） --&gt;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2023/09/09/OkHttp%20%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D/" title="Okhttp框架介绍"><img class="cover" src="/img/pansen.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-09-09</div><div class="info-item-2">Okhttp框架介绍</div></div><div class="info-2"><div class="info-item-1"> OkHttp 是由 Square 公司开源的一个高性能 HTTP 客户端，是目前 Java 和 Android 生态中最主流、事实上的网络请求标准库。Android 官方从 Android 4.4 起底层已将 HttpURLConnection 替换为 OkHttp 实现，而当下流行的 Retrofit 网络框架底层也是交由 OkHttp 负责真正的网络收发。 相比 JDK 自带的 HttpURLConnection 或早期的 Apache HttpClient，OkHttp 具有显著的优势：  性能卓越：原生支持 HTTP&#x2F;2 协议（多路复用）和连接池，能够共享同一个 Socket 连接，大幅降低 TCP 握手开销与请求延迟。 自动处理：支持透明的 GZIP 压缩（自动压缩请求体并解压响应体，节省流量）、响应缓存（避免重复网络请求）、以及自动处理重定向和故障恢复。 API 简洁优雅：封装程度高，无需手动处理繁琐的流和状态码，代码量大幅减少，开发效率极高。 灵活的拦截器链：基于责任链设计模式，允许开发者轻松插拔日志记录、统一 Token 注入、签名校验、失败重试等功能...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">搬码人</div><div class="author-info-description">我挥舞着键盘和本子，发誓要把世界写个明明白白。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">36</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">12</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" href="https://github.com/gun-ctrl"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="tencent://AddContact/?fromId=50&amp;fromSubId=1&amp;subcmd=all&amp;uin=1578684787" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:pengchuan4314@163.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到搬码人的世界</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%B8%80%EF%BC%9A%E5%88%86%E5%B1%82%E6%9E%B6%E6%9E%84%E4%B8%AD%E7%9A%84-UI-%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86%EF%BC%88StateFlow%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">场景一：分层架构中的 UI 状态管理（StateFlow）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%BA%8C%EF%BC%9A%E5%B0%86%E5%9B%9E%E8%B0%83-API-%E8%BD%AC%E6%8D%A2%E4%B8%BA-Flow%EF%BC%88callbackFlow%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">场景二：将回调 API 转换为 Flow（callbackFlow）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%B8%89%EF%BC%9A%E4%BA%8B%E4%BB%B6%E6%80%BB%E7%BA%BF%E4%B8%8E%E4%B8%80%E6%AC%A1%E6%80%A7%E4%BA%8B%E4%BB%B6%EF%BC%88SharedFlow%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">场景三：事件总线与一次性事件（SharedFlow）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E5%9B%9B%EF%BC%9A%E6%95%B0%E6%8D%AE%E5%BA%93-x2F-%E7%BD%91%E7%BB%9C%E6%95%B0%E6%8D%AE%E6%B5%81%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%AC%A6%E8%BD%AC%E6%8D%A2"><span class="toc-number">4.</span> <span class="toc-text">场景四：数据库&#x2F;网络数据流与操作符转换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%92%A1-%E6%A0%B8%E5%BF%83%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97"><span class="toc-number">5.</span> <span class="toc-text">💡 核心避坑指南</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%B8%80%EF%BC%9A%E5%A4%9A%E6%95%B0%E6%8D%AE%E6%BA%90%E5%90%88%E5%B9%B6%E4%B8%8E%E7%BB%84%E5%90%88%EF%BC%88zip-x2F-combine-x2F-merge%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">场景一：多数据源合并与组合（zip &#x2F; combine &#x2F; merge）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%BA%8C%EF%BC%9A%E5%B9%B6%E5%8F%91%E8%AF%B7%E6%B1%82%E4%B8%8E%E6%89%B9%E9%87%8F%E5%A4%84%E7%90%86%EF%BC%88flatMapMerge%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">场景二：并发请求与批量处理（flatMapMerge）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E4%B8%89%EF%BC%9A%E8%83%8C%E5%8E%8B%E5%A4%84%E7%90%86%E4%B8%8E%E7%BC%93%E5%86%B2%E7%AD%96%E7%95%A5%EF%BC%88buffer-x2F-conflate-x2F-collectLatest%EF%BC%89"><span class="toc-number">8.</span> <span class="toc-text">场景三：背压处理与缓冲策略（buffer &#x2F; conflate &#x2F; collectLatest）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E5%9B%9B%EF%BC%9A%E5%86%B7%E6%B5%81%E8%BD%AC%E7%83%AD%E6%B5%81%E4%B8%8E%E7%8A%B6%E6%80%81%E5%85%B1%E4%BA%AB%EF%BC%88shareIn-x2F-stateIn%EF%BC%89"><span class="toc-number">9.</span> <span class="toc-text">场景四：冷流转热流与状态共享（shareIn &#x2F; stateIn）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%94%A8%E6%B3%95%E5%AF%B9%E6%AF%94"><span class="toc-number">9.1.</span> <span class="toc-text">核心用法对比</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%B3%E9%94%AE%E5%8F%82%E6%95%B0%EF%BC%9ASharingStarted-%E5%90%AF%E5%8A%A8%E7%AD%96%E7%95%A5"><span class="toc-number">9.2.</span> <span class="toc-text">关键参数：SharingStarted 启动策略</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%92%A1-%E6%A0%B8%E5%BF%83%E9%81%BF%E5%9D%91%E4%B8%8E%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">10.</span> <span class="toc-text">💡 核心避坑与最佳实践</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%A5%E5%85%85%E7%83%AD%E7%9F%A5%E8%AF%86"><span class="toc-number">11.</span> <span class="toc-text">补充热知识</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#repeatOnLifecycle-%E5%92%8CflowWithLifecycle"><span class="toc-number">11.1.</span> <span class="toc-text">repeatOnLifecycle()和flowWithLifecycle()</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94"><span class="toc-number">11.1.1.</span> <span class="toc-text">核心差异对比</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90%E4%B8%8E%E5%AE%9E%E6%88%98%E7%94%A8%E6%B3%95"><span class="toc-number">11.1.2.</span> <span class="toc-text">深度解析与实战用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#1-repeatOnLifecycle-%EF%BC%9A%E5%AE%98%E6%96%B9%E9%A6%96%E9%80%89%E7%9A%84%E2%80%9C%E5%8F%96%E6%B6%88-%E9%87%8D%E5%BB%BA%E2%80%9D%E6%9C%BA%E5%88%B6"><span class="toc-number">11.1.3.</span> <span class="toc-text">1. repeatOnLifecycle()：官方首选的“取消+重建”机制</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-flowWithLifecycle-%EF%BC%9A%E5%8D%95%E6%B5%81%E6%94%B6%E9%9B%86%E7%9A%84%E8%AF%AD%E6%B3%95%E7%B3%96"><span class="toc-number">11.1.4.</span> <span class="toc-text">2. flowWithLifecycle()：单流收集的语法糖</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97%E4%B8%8E%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">11.1.5.</span> <span class="toc-text">避坑指南与最佳实践</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#StateFlow%E5%92%8CSharedFlow%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">11.2.</span> <span class="toc-text">StateFlow和SharedFlow的区别</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94-1"><span class="toc-number">11.2.1.</span> <span class="toc-text">核心差异对比</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B8%E5%9E%8B%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">11.2.2.</span> <span class="toc-text">典型使用场景</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%BB%BA%E8%AE%AE"><span class="toc-number">11.2.3.</span> <span class="toc-text">架构设计建议</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#emit-%E5%92%8CtryEmit"><span class="toc-number">11.3.</span> <span class="toc-text">emit()和tryEmit()</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%AE%E5%BC%82%E5%AF%B9%E6%AF%94-2"><span class="toc-number">11.3.1.</span> <span class="toc-text">核心差异对比</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90%EF%BC%9A%E8%83%8C%E5%8E%8B%E4%B8%8E%E7%BC%93%E5%86%B2%E5%8C%BA"><span class="toc-number">11.3.2.</span> <span class="toc-text">深度解析：背压与缓冲区</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%AE%9E%E6%88%98%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B"><span class="toc-number">11.3.3.</span> <span class="toc-text">实战代码示例</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#1-emit-%E7%9A%84%E5%85%B8%E5%9E%8B%E7%94%A8%E6%B3%95%EF%BC%88%E5%8D%8F%E7%A8%8B%E5%86%85%EF%BC%8C%E4%BF%9D%E8%AF%81%E9%80%81%E8%BE%BE%EF%BC%89"><span class="toc-number">11.3.4.</span> <span class="toc-text">1. emit() 的典型用法（协程内，保证送达）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-tryEmit-%E7%9A%84%E5%85%B8%E5%9E%8B%E7%94%A8%E6%B3%95%EF%BC%88%E5%9B%9E%E8%B0%83-x2F-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E4%B8%AD%EF%BC%8C%E5%8D%B3%E5%8F%91%E5%8D%B3%E5%BF%98%EF%BC%89"><span class="toc-number">11.3.5.</span> <span class="toc-text">2. tryEmit() 的典型用法（回调&#x2F;普通函数中，即发即忘）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%80%BB%E7%BB%93%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE"><span class="toc-number">11.3.6.</span> <span class="toc-text">总结选型建议</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/" title="协程+Flow 使用场景"><img src="/img/kasa.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="协程+Flow 使用场景"/></a><div class="content"><a class="title" href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/" title="协程+Flow 使用场景">协程+Flow 使用场景</a><time datetime="2026-09-28T10:16:00.000Z" title="发表于 2026-09-28 18:16:00">2026-09-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/15/CSR_SSR_SSG_ISR%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88/" title="CSR_SSR_SSG_ISR渲染方案"><img src="/img/jide.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CSR_SSR_SSG_ISR渲染方案"/></a><div class="content"><a class="title" href="/2023/09/15/CSR_SSR_SSG_ISR%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88/" title="CSR_SSR_SSG_ISR渲染方案">CSR_SSR_SSG_ISR渲染方案</a><time datetime="2023-09-15T07:00:00.000Z" title="发表于 2023-09-15 15:00:00">2023-09-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/13/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%B8%B2%E6%9F%93%E6%9C%BA%E5%88%B6/" title="浏览器渲染机制"><img src="/img/paike.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="浏览器渲染机制"/></a><div class="content"><a class="title" href="/2023/09/13/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%B8%B2%E6%9F%93%E6%9C%BA%E5%88%B6/" title="浏览器渲染机制">浏览器渲染机制</a><time datetime="2023-09-13T07:06:00.000Z" title="发表于 2023-09-13 15:06:00">2023-09-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/09/OkHttp%20%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D/" title="Okhttp框架介绍"><img src="/img/pansen.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Okhttp框架介绍"/></a><div class="content"><a class="title" href="/2023/09/09/OkHttp%20%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D/" title="Okhttp框架介绍">Okhttp框架介绍</a><time datetime="2023-09-09T10:02:00.000Z" title="发表于 2023-09-09 18:02:00">2023-09-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/12/14/%E7%BB%84%E4%BB%B6%E5%8C%96%E5%BC%80%E5%8F%91/" title="组件化开发"><img src="/img/fanren2.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="组件化开发"/></a><div class="content"><a class="title" href="/2022/12/14/%E7%BB%84%E4%BB%B6%E5%8C%96%E5%BC%80%E5%8F%91/" title="组件化开发">组件化开发</a><time datetime="2022-12-14T10:59:00.000Z" title="发表于 2022-12-14 18:59:00">2022-12-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2022 - 2026 By 搬码人</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const initValine = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyValine = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const valineConfig = {
+      el: '#vcomment',
+      appId: '',
+      appKey: '',
+      avatar: 'monsterid',
+      serverURLs: '',
+      emojiMaps: {"tv_doge":"6ea59c827c414b4a2955fe79e0f6fd3dcd515e24.png","tv_亲亲":"a8111ad55953ef5e3be3327ef94eb4a39d535d06.png","tv_偷笑":"bb690d4107620f1c15cff29509db529a73aee261.png","tv_再见":"180129b8ea851044ce71caf55cc8ce44bd4a4fc8.png","tv_冷漠":"b9cbc755c2b3ee43be07ca13de84e5b699a3f101.png","tv_发怒":"34ba3cd204d5b05fec70ce08fa9fa0dd612409ff.png","tv_发财":"34db290afd2963723c6eb3c4560667db7253a21a.png","tv_可爱":"9e55fd9b500ac4b96613539f1ce2f9499e314ed9.png","tv_吐血":"09dd16a7aa59b77baa1155d47484409624470c77.png","tv_呆":"fe1179ebaa191569b0d31cecafe7a2cd1c951c9d.png","tv_呕吐":"9f996894a39e282ccf5e66856af49483f81870f3.png","tv_困":"241ee304e44c0af029adceb294399391e4737ef2.png","tv_坏笑":"1f0b87f731a671079842116e0991c91c2c88645a.png","tv_大佬":"093c1e2c490161aca397afc45573c877cdead616.png","tv_大哭":"23269aeb35f99daee28dda129676f6e9ea87934f.png","tv_委屈":"d04dba7b5465779e9755d2ab6f0a897b9b33bb77.png","tv_害羞":"a37683fb5642fa3ddfc7f4e5525fd13e42a2bdb1.png","tv_尴尬":"7cfa62dafc59798a3d3fb262d421eeeff166cfa4.png","tv_微笑":"70dc5c7b56f93eb61bddba11e28fb1d18fddcd4c.png","tv_思考":"90cf159733e558137ed20aa04d09964436f618a1.png","tv_惊吓":"0d15c7e2ee58e935adc6a7193ee042388adc22af.png"},
+      visitor: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || window.location.pathname
+    }
+
+    new Valine(valineConfig)
+  }
+
+  const loadValine = async (el, path) => {
+    if (typeof Valine === 'function') {
+      initValine(el, path)
+    } else {
+      await btf.getScript('https://cdn.jsdelivr.net/npm/valine/dist/Valine.min.js')
+      initValine(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Valine' === 'Valine'
+      ? window.shuoshuoComment = { loadComment: loadValine }
+      : window.loadOtherComment = loadValine
+    return
+  }
+
+  if ('Valine' === 'Valine' || !true) {
+    if (true) btf.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="true" data-click="true"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
