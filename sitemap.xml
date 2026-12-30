@@ -344,7 +344,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/link/index.html</loc>
+    <loc>https://gun-ctrl.github.io/categories/index.html</loc>
     
     <lastmod>2026-09-09</lastmod>
     
@@ -353,7 +353,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/index.html</loc>
+    <loc>https://gun-ctrl.github.io/link/index.html</loc>
     
     <lastmod>2026-09-09</lastmod>
     
@@ -415,14 +415,14 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/adb/</loc>
+    <loc>https://gun-ctrl.github.io/tags/Service%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/Service%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://gun-ctrl.github.io/tags/adb/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -457,14 +457,14 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/%E8%87%AA%E5%AE%9A%E4%B9%89View/</loc>
+    <loc>https://gun-ctrl.github.io/tags/Android%E7%BB%84%E4%BB%B6%E5%8C%96/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/Android%E7%BB%84%E4%BB%B6%E5%8C%96/</loc>
+    <loc>https://gun-ctrl.github.io/tags/%E8%87%AA%E5%AE%9A%E4%B9%89View/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -487,14 +487,14 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/%E9%AB%98%E7%BA%A7UI/</loc>
+    <loc>https://gun-ctrl.github.io/categories/Web%E7%AD%91%E5%9F%BA/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/Web%E7%AD%91%E5%9F%BA/</loc>
+    <loc>https://gun-ctrl.github.io/categories/%E9%AB%98%E7%BA%A7UI/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
