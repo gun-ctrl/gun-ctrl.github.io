@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Android应用架构模式演进 | 搬码人’s Blog</title><meta name="author" content="搬码人"><meta name="copyright" content="搬码人"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content=" Android 应用架构的演进，本质上是“状态管理”和“解耦”不断进化的过程。从最初把逻辑全写在 Activity 里，到现在 Google 官方推崇的 UDF（单向数据流），每一步演进都是为了解决上一代模式的痛点。 Google 官方不指定某一种具体模式（MVC&amp;#x2F;MVP&amp;#x2F..."><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Android应用架构模式演进",
+  "url": "https://gun-ctrl.github.io/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/",
+  "image": "https://gun-ctrl.github.io/img/jianlai3.png",
+  "datePublished": "2026-12-30T01:00:00.000Z",
+  "dateModified": "2026-12-30T04:03:43.709Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "搬码人",
+      "url": "https://gun-ctrl.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://gun-ctrl.github.io/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":20,"languages":{"author":"作者: 搬码人","link":"链接: ","source":"来源: 搬码人’s Blog","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Android应用架构模式演进',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 6.2.0"><link rel="alternate" href="/atom.xml" title="搬码人’s Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">37</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/jianlai3.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">搬码人’s Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">Android应用架构模式演进</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Android应用架构模式演进</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-30T01:00:00.000Z" title="发表于 2026-12-30 09:00:00">2026-12-30</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T04:03:43.709Z" title="更新于 2026-12-30 12:03:43">2026-12-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Android%E9%9A%8F%E7%AC%94/">Android随笔</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1.4k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>4分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2026-12-30 12:03:43&quot;}" hidden></div><blockquote>
+<p>Android 应用架构的演进，本质上是<strong>“状态管理”</strong>和<strong>“解耦”</strong>不断进化的过程。从最初把逻辑全写在 Activity 里，到现在 Google 官方推崇的 UDF（单向数据流），每一步演进都是为了解决上一代模式的痛点。</p>
+<p>Google 官方不指定某一种具体模式（MVC&#x2F;MVP&#x2F;MVVM），而是推荐<strong>分层架构 + 单向数据流（UDF）</strong>，强调关注点分离和状态可预测。</p>
+<p><strong>MVVM + 单一 UiState</strong>（吸收了 MVI 思想）是目前最常用的 UI 架构，能较好地解决复杂状态的同步问题。</p>
+</blockquote>
+<h3 id="架构进化之路"><a href="#架构进化之路" class="headerlink" title="架构进化之路"></a>架构进化之路</h3><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261230105143892.png" alt="架构演进时间线"></p>
+<p>Android 应用架构大致经历了四个阶段</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>大致时间</th>
+<th>代表模式</th>
+<th>特征</th>
+<th>遗留问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>早期</td>
+<td>2008 – 2013</td>
+<td>MVC</td>
+<td>Massive Activity，视图和逻辑严重耦合</td>
+<td>难以做单元测试，维护成本高</td>
+</tr>
+<tr>
+<td>解耦期</td>
+<td>2013 – 2017</td>
+<td>MVP</td>
+<td>用 Contract 接口把视图和逻辑分开</td>
+<td>接口数量激增，生命周期管理仍然复杂</td>
+</tr>
+<tr>
+<td>数据驱动期</td>
+<td>2017 – 2021</td>
+<td>MVVM</td>
+<td>ViewModel + LiveData（2017 年 Architecture Components 发布），数据变化驱动视图更新</td>
+<td>多个数据源导致状态分散，一致性难以追踪</td>
+</tr>
+<tr>
+<td>原则驱动期</td>
+<td>2021 – 至今</td>
+<td>MVI&#x2F;UDF</td>
+<td>用单一 UiState 集中管理页面状态，单向数据流</td>
+<td>需要设计 UiState 和事件模型</td>
+</tr>
+</tbody></table>
+<h3 id="MVC"><a href="#MVC" class="headerlink" title="MVC"></a>MVC</h3><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261230110422741.png" alt="MVC架构图"></p>
+<ul>
+<li><strong>结构</strong>：<ul>
+<li><strong>Model</strong>：数据和业务逻辑。</li>
+<li><strong>View</strong>：界面展示（XML 布局）。</li>
+<li><strong>Controller</strong>：逻辑控制（在 Android 中通常是 Activity&#x2F;Fragment）。</li>
+</ul>
+</li>
+<li><strong>痛点</strong>：在 Android 中，Activity 既是 View 又是 Controller，导致它职责过重。随着业务复杂，Activity 会变成“上帝类”（God Activity），代码耦合严重，极难维护和测试。</li>
+</ul>
+<h3 id="MVP"><a href="#MVP" class="headerlink" title="MVP"></a>MVP</h3><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261230110609495.png" alt="MVP架构图"></p>
+<ul>
+<li><strong>改进</strong>：引入了 <strong>Presenter</strong> 层。<ul>
+<li>View 和 Model 不再直接交互，而是通过 Presenter。</li>
+<li>View 定义接口，Presenter 持有接口引用并回调更新 UI。</li>
+</ul>
+</li>
+<li><strong>优点</strong>：实现了彻底的解耦，Presenter 可以进行单元测试。</li>
+<li><strong>痛点</strong>：<ul>
+<li><strong>接口爆炸</strong>：每个页面都要写大量接口。</li>
+<li><strong>内存泄漏风险</strong>：Presenter 持有 View 的强引用，如果 Activity 销毁而 Presenter 未解绑，就会泄漏。</li>
+</ul>
+</li>
+</ul>
+<h3 id="MVVM"><a href="#MVVM" class="headerlink" title="MVVM"></a>MVVM</h3><p><strong>真神降临！</strong>个人最喜欢的一套架构模式，把视图、数据以及数据驱动分割得十分清晰。</p>
+<p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261230110832527.png" alt="MVVM架构图"></p>
+<ul>
+<li><strong>改进</strong>：用 <strong>ViewModel</strong> 取代了 Presenter。<ul>
+<li><strong>数据驱动</strong>：ViewModel 不再主动调用 View，而是暴露数据流（如 <code>StateFlow</code>、<code>LiveData</code>）。View 订阅这些数据，数据变了 UI 自动刷新。</li>
+<li><strong>生命周期感知</strong>：ViewModel 不持有 View 引用，且能在屏幕旋转等配置变更时存活。</li>
+</ul>
+</li>
+<li><strong>优点</strong>：彻底解决了内存泄漏问题，代码更简洁，配合 Jetpack 套件非常成熟。</li>
+<li><strong>痛点</strong>：在复杂页面中，ViewModel 可能会暴露过多的状态字段（如 <code>isLoading</code>, <code>error</code>, <code>data</code> 分散），导致 UI 状态不一致（比如既显示 Loading 又显示 Error）。</li>
+</ul>
+<p><strong>挑战</strong></p>
+<ul>
+<li><strong>状态定义繁琐</strong>：需要仔细设计 UiState 数据类。</li>
+<li><strong>一次性事件</strong>：Toast、导航等事件要谨慎处理。官方建议优先<strong>把事件建模成 UI 状态</strong>，由 UI 处理完后通知 ViewModel 清除。</li>
+</ul>
+<h3 id="MVI"><a href="#MVI" class="headerlink" title="MVI"></a>MVI</h3><ul>
+<li><strong>改进</strong>：强制<strong>单向数据流 (UDF)</strong> 和<strong>不可变状态</strong>。<ul>
+<li><strong>Intent</strong>：用户的所有操作（点击、输入）都被封装成 Intent 发送给 ViewModel。</li>
+<li><strong>State</strong>：ViewModel 处理 Intent 后，产生一个新的、完整的、不可变的 UI State 快照。</li>
+<li><strong>公式</strong>：<code>UI = f(State)</code>。（根据当前状态和新事件，用纯函数算出新状态，结果可预测）</li>
+</ul>
+</li>
+<li><strong>优点</strong>：状态极其可预测，极易调试和回溯，非常适合大型复杂项目。</li>
+<li><strong>痛点</strong>：样板代码多（需要定义 Intent、Reducer 等），简单页面用 MVI 会显得过于繁琐。</li>
+</ul>
+<blockquote>
+<p>MVI的核心理念</p>
+<p>• <strong>显式 Intent</strong>：用户操作抽象成明确的意图（Intent&#x2F;Action），统一交给 ViewModel。</p>
+<p>• <strong>单一状态对象</strong>：UI 状态放在一个不可变数据类里，避免多个状态流之间不一致。</p>
+<p>• <strong>纯函数 Reducer</strong>：根据当前状态和新事件，用纯函数算出新状态，结果可预测。</p>
+</blockquote>
+<h3 id="MVVM-UDF"><a href="#MVVM-UDF" class="headerlink" title="MVVM + UDF"></a><strong>MVVM + UDF</strong></h3><p>有的开发者也称为MVVM与MVI融合，其主要是用到了MVI中<strong>单向数据流 (UDF)</strong> 和<strong>不可变状态</strong>的理念。</p>
+<p><strong>UDF 不是 MVI 的专利，它是现代 Android 架构（包括现代 MVVM）的核心原则。</strong></p>
+<h4 id="UDF-Unidirectional-Data-Flow，单向数据流"><a href="#UDF-Unidirectional-Data-Flow，单向数据流" class="headerlink" title="UDF (Unidirectional Data Flow，单向数据流)"></a>UDF (Unidirectional Data Flow，单向数据流)</h4><ul>
+<li><p><strong>核心理念</strong></p>
+<ul>
+<li><strong>状态向下流动（State flows down）</strong></li>
+<li><strong>事件向上流动（Events flow up）</strong></li>
+</ul>
+</li>
+<li><p><strong>工作流程</strong></p>
+<ul>
+<li>1.数据层向 ViewModel 提供应用数据。</li>
+<li>2.ViewModel 处理数据，转换成 <strong>UI State</strong> 暴露给界面。</li>
+<li>3.UI 元素读取状态并渲染界面。</li>
+<li>4.用户交互产生事件（Events），传回 ViewModel 处理，形成闭环。</li>
+</ul>
+</li>
+</ul>
+<p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261230113643060.png" alt="UDF架构图"></p>
+<p>Google 官方的架构指南中，并不强制要求你必须写 MVI 的 <code>Intent</code> 分发，但强烈建议遵循 UDF 原则：</p>
+<ol>
+<li>**状态向下流动 (State Down)**：ViewModel 作为状态的唯一来源（Single Source of Truth），通过 <code>StateFlow&lt;UiState&gt;</code> 向 UI 层发布状态。</li>
+<li>**事件向上流动 (Events Up)**：UI 层将用户的操作（点击、滑动）作为事件发送给 ViewModel 处理。</li>
+</ol>
+<p><strong>现代最佳实践（务实派）：</strong><br>目前大多数团队采用的是 <strong>“MVVM + UDF”</strong> 的混合模式：</p>
+<ul>
+<li><p><strong>输出端（严格 UDF）</strong>：ViewModel 只暴露一个 <code>UiState</code> 数据流，收敛所有状态，避免状态冲突。（用单一 UiState 聚合所有状态，取代多个 LiveData）</p>
+</li>
+<li><p><strong>输入端（灵活）</strong>：不强制使用 <code>Intent</code> 密封类，允许 View 直接调用 ViewModel 的语义化方法（如 <code>viewModel.loadUser()</code>），兼顾了安全性与开发效率。</p>
+<p>用 <code>MutableStateFlow.update</code> 原子地更新状态，作用类似 Reducer</p>
+<figure class="highlight kotlin"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 线程安全的原子更新</span></span><br><span class="line">_uiState.update &#123; currentState -&gt;</span><br><span class="line">    currentState.copy(isLoading = <span class="literal">true</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://gun-ctrl.github.io">搬码人</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://gun-ctrl.github.io/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/">https://gun-ctrl.github.io/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://gun-ctrl.github.io" target="_blank">搬码人’s Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/">Android应用架构模式</a></div><div class="post-share"><div class="social-share" data-image="/img/jianlai3.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>赞助</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechatpay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechatpay.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/" title="协程+Flow 使用场景"><img class="cover" src="/img/jianlai4.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">协程+Flow 使用场景</div></div><div class="info-2"><div class="info-item-1"> 在 Android 开发中，Kotlin 协程（Coroutines）结合 Flow 已经成为处理异步数据流的标准方案。Flow 类似于 RxJava 的 Observable，但与协程深度集成，语法更简洁，且支持结构化并发。  以下是 Android 开发中协程 + Flow 的几种最常用场景及代码示例： 场景一：分层架构中的 UI 状态管理（StateFlow）场景描述：在 MVVM 架构中，ViewModel 需要向 UI 层（Activity&#x2F;Fragment&#x2F;Compose）持续暴露 UI 状态（如加载中、成功、失败）。StateFlow 具有初始值且只保留最新值，非常适合这种单向数据流。 代码示例： // 定义 UI 状态sealed class UiState &#123;    object Loading : UiState()    data class Success(val data: String) : UiState()    data class Error(val message: String) : UiState()&#1...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">搬码人</div><div class="author-info-description">我挥舞着键盘和本子，发誓要把世界写个明明白白。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">37</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" href="https://github.com/gun-ctrl"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="tencent://AddContact/?fromId=50&amp;fromSubId=1&amp;subcmd=all&amp;uin=1578684787" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:pengchuan4314@163.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到搬码人的世界</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E8%BF%9B%E5%8C%96%E4%B9%8B%E8%B7%AF"><span class="toc-number">1.</span> <span class="toc-text">架构进化之路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MVC"><span class="toc-number">2.</span> <span class="toc-text">MVC</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MVP"><span class="toc-number">3.</span> <span class="toc-text">MVP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MVVM"><span class="toc-number">4.</span> <span class="toc-text">MVVM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MVI"><span class="toc-number">5.</span> <span class="toc-text">MVI</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MVVM-UDF"><span class="toc-number">6.</span> <span class="toc-text">MVVM + UDF</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#UDF-Unidirectional-Data-Flow%EF%BC%8C%E5%8D%95%E5%90%91%E6%95%B0%E6%8D%AE%E6%B5%81"><span class="toc-number">6.1.</span> <span class="toc-text">UDF (Unidirectional Data Flow，单向数据流)</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/" title="Android应用架构模式演进"><img src="/img/jianlai3.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Android应用架构模式演进"/></a><div class="content"><a class="title" href="/2026/12/30/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F%E6%BC%94%E8%BF%9B/" title="Android应用架构模式演进">Android应用架构模式演进</a><time datetime="2026-12-30T01:00:00.000Z" title="发表于 2026-12-30 09:00:00">2026-12-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/" title="协程+Flow 使用场景"><img src="/img/jianlai4.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="协程+Flow 使用场景"/></a><div class="content"><a class="title" href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/" title="协程+Flow 使用场景">协程+Flow 使用场景</a><time datetime="2026-09-28T10:16:00.000Z" title="发表于 2026-09-28 18:16:00">2026-09-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/15/CSR_SSR_SSG_ISR%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88/" title="CSR_SSR_SSG_ISR渲染方案"><img src="/img/fanren2.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CSR_SSR_SSG_ISR渲染方案"/></a><div class="content"><a class="title" href="/2023/09/15/CSR_SSR_SSG_ISR%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88/" title="CSR_SSR_SSG_ISR渲染方案">CSR_SSR_SSG_ISR渲染方案</a><time datetime="2023-09-15T07:00:00.000Z" title="发表于 2023-09-15 15:00:00">2023-09-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/13/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%B8%B2%E6%9F%93%E6%9C%BA%E5%88%B6/" title="浏览器渲染机制"><img src="/img/jianlai2.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="浏览器渲染机制"/></a><div class="content"><a class="title" href="/2023/09/13/%E6%B5%8F%E8%A7%88%E5%99%A8%E6%B8%B2%E6%9F%93%E6%9C%BA%E5%88%B6/" title="浏览器渲染机制">浏览器渲染机制</a><time datetime="2023-09-13T07:06:00.000Z" title="发表于 2023-09-13 15:06:00">2023-09-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2023/09/09/OkHttp%20%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D/" title="Okhttp框架介绍"><img src="/img/jianlai1.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Okhttp框架介绍"/></a><div class="content"><a class="title" href="/2023/09/09/OkHttp%20%E6%A1%86%E6%9E%B6%E4%BB%8B%E7%BB%8D/" title="Okhttp框架介绍">Okhttp框架介绍</a><time datetime="2023-09-09T10:02:00.000Z" title="发表于 2023-09-09 18:02:00">2023-09-09</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2022 - 2026 By 搬码人</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const initValine = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyValine = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const valineConfig = {
+      el: '#vcomment',
+      appId: '',
+      appKey: '',
+      avatar: 'monsterid',
+      serverURLs: '',
+      emojiMaps: {"tv_doge":"6ea59c827c414b4a2955fe79e0f6fd3dcd515e24.png","tv_亲亲":"a8111ad55953ef5e3be3327ef94eb4a39d535d06.png","tv_偷笑":"bb690d4107620f1c15cff29509db529a73aee261.png","tv_再见":"180129b8ea851044ce71caf55cc8ce44bd4a4fc8.png","tv_冷漠":"b9cbc755c2b3ee43be07ca13de84e5b699a3f101.png","tv_发怒":"34ba3cd204d5b05fec70ce08fa9fa0dd612409ff.png","tv_发财":"34db290afd2963723c6eb3c4560667db7253a21a.png","tv_可爱":"9e55fd9b500ac4b96613539f1ce2f9499e314ed9.png","tv_吐血":"09dd16a7aa59b77baa1155d47484409624470c77.png","tv_呆":"fe1179ebaa191569b0d31cecafe7a2cd1c951c9d.png","tv_呕吐":"9f996894a39e282ccf5e66856af49483f81870f3.png","tv_困":"241ee304e44c0af029adceb294399391e4737ef2.png","tv_坏笑":"1f0b87f731a671079842116e0991c91c2c88645a.png","tv_大佬":"093c1e2c490161aca397afc45573c877cdead616.png","tv_大哭":"23269aeb35f99daee28dda129676f6e9ea87934f.png","tv_委屈":"d04dba7b5465779e9755d2ab6f0a897b9b33bb77.png","tv_害羞":"a37683fb5642fa3ddfc7f4e5525fd13e42a2bdb1.png","tv_尴尬":"7cfa62dafc59798a3d3fb262d421eeeff166cfa4.png","tv_微笑":"70dc5c7b56f93eb61bddba11e28fb1d18fddcd4c.png","tv_思考":"90cf159733e558137ed20aa04d09964436f618a1.png","tv_惊吓":"0d15c7e2ee58e935adc6a7193ee042388adc22af.png"},
+      visitor: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || window.location.pathname
+    }
+
+    new Valine(valineConfig)
+  }
+
+  const loadValine = async (el, path) => {
+    if (typeof Valine === 'function') {
+      initValine(el, path)
+    } else {
+      await btf.getScript('https://cdn.jsdelivr.net/npm/valine/dist/Valine.min.js')
+      initValine(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Valine' === 'Valine'
+      ? window.shuoshuoComment = { loadComment: loadValine }
+      : window.loadOtherComment = loadValine
+    return
+  }
+
+  if ('Valine' === 'Valine' || !true) {
+    if (true) btf.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script></div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="true" data-click="true"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
