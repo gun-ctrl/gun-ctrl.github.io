@@ -353,7 +353,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/index.html</loc>
+    <loc>https://gun-ctrl.github.io/link/index.html</loc>
     
     <lastmod>2026-09-09</lastmod>
     
@@ -362,7 +362,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/link/index.html</loc>
+    <loc>https://gun-ctrl.github.io/categories/index.html</loc>
     
     <lastmod>2026-09-09</lastmod>
     
@@ -389,13 +389,6 @@
 
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://gun-ctrl.github.io/tags/%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9D%83%E9%99%90/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -403,7 +396,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1/</loc>
+    <loc>https://gun-ctrl.github.io/tags/Android%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%BC%8F/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -417,7 +410,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/RecyclerView/</loc>
+    <loc>https://gun-ctrl.github.io/tags/%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -431,7 +424,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/Service%E6%80%BB%E7%BB%93/</loc>
+    <loc>https://gun-ctrl.github.io/tags/RecyclerView/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -445,7 +438,7 @@
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/tags/%E9%AB%98%E7%BA%A7UI/</loc>
+    <loc>https://gun-ctrl.github.io/tags/Service%E6%80%BB%E7%BB%93/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -453,6 +446,13 @@
   
   <url>
     <loc>https://gun-ctrl.github.io/tags/%E7%AE%97%E6%B3%95/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://gun-ctrl.github.io/tags/%E9%AB%98%E7%BA%A7UI/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -489,14 +489,14 @@
 
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/Android%E9%9A%8F%E7%AC%94/</loc>
+    <loc>https://gun-ctrl.github.io/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://gun-ctrl.github.io/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/</loc>
+    <loc>https://gun-ctrl.github.io/categories/Android%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
