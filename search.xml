@@ -29,6 +29,31 @@
     
     
     <entry>
+      <title>Binder机制精华</title>
+      <link href="/2026/10/15/Binder%E6%9C%BA%E5%88%B6%E7%B2%BE%E5%8D%8E/"/>
+      <url>/2026/10/15/Binder%E6%9C%BA%E5%88%B6%E7%B2%BE%E5%8D%8E/</url>
+      
+        <content type="html"><![CDATA[<h3 id="Android-Binder机制精讲"><a href="#Android-Binder机制精讲" class="headerlink" title="Android Binder机制精讲"></a>Android Binder机制精讲</h3><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231105744034.png" alt="image-20261231105744034"></p><blockquote><p>Android里最常被问到的Binder，说白了就是一条内核里的对象调用总线</p><p><strong>它让一个进程能像调本地方法一样，调另一个进程里的对象。</strong>ServiceManager当查号台，把名字翻译成句柄；Binder驱动负责寻址、唤醒和记账。真正的业务调用不经过查号台，两端在驱动里直连。</p><p><strong>一次调用怎么走？</strong>客户端先把参数塞进Parcel，通过ioctl陷入内核。驱动找到目标进程，把数据拷过去——全程只有这一次拷贝。服务端醒来就地解包执行，结果再原路返回。这“一次拷贝”是 Android 8 之后才有的优化，之前每次要复制三次。代价是缓冲区有限，约 1MB，超了就TransactionTooLargeException。发不出去，往往是对方的池满了</p><p>回调也不是什么黑魔法。你把回调对象传过去，内核会把指针抹掉，换成一个句柄编号。服务端拿到的其实就一个整数。等它回调你时，驱动再用cookie把原地址还原。</p><p>所以对象从来没跨过进程，跨过去的只是一个编号。这也意味着回调跑在Binder线程池里，更新UI必须切回主线程；双向同步调用还会互相等死，最好标成oneway。</p></blockquote><h3 id="刨析Binder通信"><a href="#刨析Binder通信" class="headerlink" title="刨析Binder通信"></a>刨析Binder通信</h3><h4 id="一次调用怎么走"><a href="#一次调用怎么走" class="headerlink" title="一次调用怎么走"></a>一次调用怎么走</h4><p>客户端先把参数塞进Parcel，通过ioctl陷入内核。驱动找到目标进程，把数据拷过去——全程只有这一次拷贝。服务端醒来就地解包执行，结果再原路返回。</p><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231110144437.png" alt="image-20261231110144437"></p><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231110225773.png" alt="image-20261231110225773"></p><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231110401708.png" alt="image-20261231110401708"></p><h4 id="缓冲区归属三要素"><a href="#缓冲区归属三要素" class="headerlink" title="缓冲区归属三要素"></a>缓冲区归属三要素</h4><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231110446946.png" alt="image-20261231110446946"></p><h4 id="对象从来没跨过进程，跨过去的只是一个编号"><a href="#对象从来没跨过进程，跨过去的只是一个编号" class="headerlink" title="对象从来没跨过进程，跨过去的只是一个编号"></a>对象从来没跨过进程，跨过去的只是一个编号</h4><p>你把回调对象传过去，内核会把指针抹掉，换成一个句柄编号。服务端拿到的其实就一个整数。等它回调你时，驱动再用cookie把原地址还原。</p><p><img src="https://banmaman-1312858980.cos.ap-chengdu.myqcloud.com/image-20261231110600945.png" alt="image-20261231110600945"></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Android随笔 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> Binder </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>协程+Flow 使用场景</title>
       <link href="/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/"/>
       <url>/2026/09/28/%E5%8D%8F%E7%A8%8B+Flow/</url>
